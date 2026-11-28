@@ -102,6 +102,9 @@ count_rule("VAL12", "Rx service date outside 2008-2010", "fact_rx_event", "valid
 count_rule("VAL13", "Coverage months above 12", "fact_member_year", "validity", "CRITICAL",
            "Member-years reporting more than 12 months of Part A, Part B, HMO or Part D coverage.",
            "dw.fact_member_year", "part_a_months > 12 OR part_b_months > 12 OR hmo_months > 12 OR part_d_months > 12")
+count_rule("VAL14", "Overlapping inpatient stays", "fact_inpatient_stay", "validity", "WARN",
+           "Inpatient stays that overlap another stay of the same member (admission before the other's discharge, discharge after its admission).",
+           "dw.fact_inpatient_stay", "has_overlapping_stay = 1")
 
 # ---------------- consistency ----------------
 rule("CON01", "Claims dated after the member's death", "fact_claim", "consistency", "WARN",

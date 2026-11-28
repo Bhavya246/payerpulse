@@ -101,6 +101,8 @@ INSERT INTO audit.dq_rule (rule_id, rule_name, layer_name, table_name, dq_dimens
     N'SELECT @checked = COUNT_BIG(*), @failed = ISNULL(SUM(CASE WHEN service_date_key NOT BETWEEN 20080101 AND 20101231 THEN 1 ELSE 0 END), 0) FROM dw.fact_rx_event WHERE service_date_key IS NOT NULL'),
 ('VAL13', N'Coverage months above 12', 'dw', 'fact_member_year', 'validity', 'CRITICAL', N'Member-years reporting more than 12 months of Part A, Part B, HMO or Part D coverage.',
     N'SELECT @checked = COUNT_BIG(*), @failed = ISNULL(SUM(CASE WHEN part_a_months > 12 OR part_b_months > 12 OR hmo_months > 12 OR part_d_months > 12 THEN 1 ELSE 0 END), 0) FROM dw.fact_member_year'),
+('VAL14', N'Overlapping inpatient stays', 'dw', 'fact_inpatient_stay', 'validity', 'WARN', N'Inpatient stays that overlap another stay of the same member (admission before the other''s discharge, discharge after its admission).',
+    N'SELECT @checked = COUNT_BIG(*), @failed = ISNULL(SUM(CASE WHEN has_overlapping_stay = 1 THEN 1 ELSE 0 END), 0) FROM dw.fact_inpatient_stay'),
 ('CON01', N'Claims dated after the member''s death', 'dw', 'fact_claim', 'consistency', 'WARN', N'Claims whose start date is after the member''s recorded death date.',
     N'SELECT @checked = COUNT_BIG(*), @failed = ISNULL(SUM(CASE WHEN b.death_date IS NOT NULL AND c.from_date_key > CONVERT(int, CONVERT(char(8), b.death_date, 112)) THEN 1 ELSE 0 END), 0) FROM dw.fact_claim c JOIN dw.dim_beneficiary b ON b.beneficiary_key = c.beneficiary_key WHERE c.from_date_key IS NOT NULL'),
 ('CON02', N'Prescription fills after the member''s death', 'dw', 'fact_rx_event', 'consistency', 'WARN', N'Part D fills dated after the member''s recorded death date.',

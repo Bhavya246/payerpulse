@@ -66,3 +66,15 @@ The manual itself warns that DE-SynPUF prevalence runs above real Medicare.
 **High-cost members** = top 5% of members by Medicare paid (inpatient + outpatient + carrier) in the year, among members
 with any exposure; members with no claims count as zero spend. Share of total spend: 47.7% / 38.3% / 42.2%.
 Average spend of a high-cost member: $40,592 / $35,635 / $23,061.
+
+## 30-day all-cause readmission rate (simplified CMS-style)
+
+- Index discharge: an inpatient stay (segment-1 header) discharged in the year, member alive after discharge,
+  member with inpatient exposure that year, discharged on or before 2010-12-01 (full 30-day follow-up).
+- Readmission: the first admission starting strictly after the index discharge begins 1-30 days later.
+  Same-day admissions are not counted (likely transfers; no transfer indicator exists).
+- Attributed to the index discharge year; a readmission can cross the year boundary.
+- Not applied (fields absent in DE-SynPUF): discharge status, transfers, planned-readmission exclusions.
+- Method note: a first version used LEAD(next stay) and undercounted by 337 readmissions (6,421 vs 6,758) because
+  1,807 overlapping and 290 same-day next stays hid later true readmissions; an independent count caught it and the
+  definition was changed to "first admission strictly after discharge".
