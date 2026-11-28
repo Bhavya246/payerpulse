@@ -46,3 +46,23 @@ denominator is exposure (86.9% / 91.9% / 90.4% of member-years x 12 for Part B),
 
 **Caveat:** 2010 is not comparable. The CMS manual notes lower 2010 claim counts (attrition and disclosure treatment),
 so the ~40% drop in 2010 PMPM is a property of the synthetic file, not a trend.
+
+## Admissions, length of stay, prevalence, high-cost members
+
+**Admissions per 1,000** = inpatient claims (segment-1 header, by discharge year) / (inpatient member months / 12) x 1,000.
+2008 / 2009 / 2010: 253.88 / 236.17 / 132.87 (27,240 / 25,117 / 13,873 admissions). Per beneficiary this is
+234 / 219 / 123 per 1,000, close to the manual's implied 231 / 213 / 128 (share of inpatient claimants x mean claims).
+
+**Average length of stay** = calendar days from admission to discharge (same-day = 0 days): 5.70 / 5.71 / 5.61 days.
+Utilization days differ from calendar days on 5.39% of stays (rule VAL05), so calendar days are used.
+
+**Chronic condition prevalence** = members with the condition / members with any exposure that year (111,676 in 2008).
+2008 vs CMS manual Table 9: all nine comparable conditions within 1.43 points and slightly higher, consistent with
+a denominator that excludes the 4% of members with no coverage.
+(Ischemic heart disease 43.4%, diabetes 39.1%, heart failure 29.4%, depression 22.1%, Alzheimer's 19.9%,
+osteoporosis 17.9%, kidney disease 16.6%, RA/OA 15.9%, COPD 14.0%, cancer 6.6%, stroke/TIA 4.6%.)
+The manual itself warns that DE-SynPUF prevalence runs above real Medicare.
+
+**High-cost members** = top 5% of members by Medicare paid (inpatient + outpatient + carrier) in the year, among members
+with any exposure; members with no claims count as zero spend. Share of total spend: 47.7% / 38.3% / 42.2%.
+Average spend of a high-cost member: $40,592 / $35,635 / $23,061.

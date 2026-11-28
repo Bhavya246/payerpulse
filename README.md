@@ -1,10 +1,14 @@
 # PayerPulse
 
 End-to-end healthcare claims reporting platform on CMS DE-SynPUF (synthetic Medicare claims, 2008-2010; ICD-9 coded).
+The data is synthetic: results demonstrate method, not real Medicare experience.
 
 **Status:** in progress.
 - [x] Raw layer: 8 CMS files (11M+ claim rows) loaded into SQL Server and reconciled to published row counts
 - [x] Staging layer: typed tables, flags, conversion checks, dollar reconciliation, audit log
-- [ ] Star schema warehouse (dimensions, then facts)
-- [ ] Data quality framework, KPI catalog
-- [ ] Power BI dashboards, paginated reports
+- [x] Star schema warehouse: 7 dimensions, 6 fact tables, every table reconciled to staging to the cent
+- [x] Data quality framework: 31 automated rules, run history, monitoring view
+- [x] KPI catalog (in progress): exposure rules, PMPM, admissions per 1,000, length of stay, chronic prevalence, high-cost members; each validated against the CMS manual
+- [ ] 30-day readmission rate
+- [ ] Power BI dashboards and paginated reports
+- [ ] Performance tuning (indexing, columnstore) with before/after timings
