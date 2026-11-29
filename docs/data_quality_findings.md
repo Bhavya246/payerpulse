@@ -33,3 +33,5 @@ DE-SynPUF is synthetic: these findings describe the dataset, not real Medicare d
 - HMO months appear for 23.1% / 29.1% / 32.4% of member-years.
 - 4,676 / 5,983 / 5,655 member-years have zero A and B months, yet 1,396 / 222 / 11 of them have claims in that year.
   Candidate rule: "claims in a year with no Part A/B coverage" (WARN).
+
+- VAL14: 3,544 inpatient stays (5.31%) overlap another stay of the same member; flagged, and the readmission measure uses the first admission strictly after discharge so overlaps do not hide readmissions.

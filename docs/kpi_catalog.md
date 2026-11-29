@@ -78,3 +78,21 @@ Average spend of a high-cost member: $40,592 / $35,635 / $23,061.
 - Method note: a first version used LEAD(next stay) and undercounted by 337 readmissions (6,421 vs 6,758) because
   1,807 overlapping and 290 same-day next stays hid later true readmissions; an independent count caught it and the
   definition was changed to "first admission strictly after discharge".
+
+  ### Readmission results
+
+| Year | Index discharges | 30-day readmissions | Rate |
+|---|---:|---:|---:|
+| 2008 | 27,239 | 4,224 | 15.51% |
+| 2009 | 25,115 | 1,907 | 7.59% |
+| 2010 | 13,562 | 581 | 4.28% |
+
+**Only 2008 is a usable headline.** The decline is a property of the synthetic file, supported three ways:
+- Quarterly rates fall smoothly across year boundaries (16.8% in 2008 Q1 to 3.3% in 2010 Q4, no step at 1 January).
+- Stays per admitted member are 1.75 / 1.34 / 1.16, matching the CMS manual's mean inpatient claims per claimant
+  (1.7 / 1.3 / 1.2, Table 7).
+- Members admitted are 13.5% / 16.4% / 10.6% of members, matching the manual's inpatient claimant shares
+  (13.6% / 16.4% / 10.7%, Table 6).
+
+Index discharges fall 50% from 2008 to 2010 while readmissions fall 86%.
+Overlapping stays (3,544, 5.31% of stays) are flagged in `fact_inpatient_stay.has_overlapping_stay` (rule VAL14).
