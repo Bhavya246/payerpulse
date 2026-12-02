@@ -39,12 +39,12 @@ Avg LOS Days = IF(HASONEVALUE('Year'[Year]), MAX('KPI Summary'[avg_los_days]))
 Readmission Rate % = IF(HASONEVALUE('Year'[Year]), MAX('KPI Summary'[readmission_rate_pct]))
 High Cost Share % = IF(HASONEVALUE('Year'[Year]), MAX('KPI Summary'[high_cost_share_pct]))
 
--- Cost drivers (table: claims_monthly); additive, so plain sums are fine
+-- Cost drivers (table: Claims Monthly); additive, so plain sums are fine
 Claims = SUM('Claims Monthly'[claims])
 Medicare Paid = SUM('Claims Monthly'[medicare_paid])
 Paid per Claim = DIVIDE([Medicare Paid], [Claims])
 
--- Readmissions (tables: readmission_by_quarter, readmission_by_drg); recompute rates from counts
+-- Readmissions (tables: Readmission by Quarter, Readmission by DRG); recompute rates from counts
 Index Discharges = SUM('Readmission by Quarter'[index_discharges])
 Readmissions 30d = SUM('Readmission by Quarter'[readmissions_30d])
 Readmission Rate (calc) % = DIVIDE([Readmissions 30d], [Index Discharges]) * 100
@@ -52,7 +52,7 @@ DRG Index Discharges = SUM('Readmission by DRG'[index_discharges])
 DRG Readmissions 30d = SUM('Readmission by DRG'[readmissions_30d])
 DRG Readmission Rate % = DIVIDE([DRG Readmissions 30d], [DRG Index Discharges]) * 100
 
--- Chronic conditions (table: prevalence_by_demo); recompute from counts so slicing by sex/age stays correct
+-- Chronic conditions (table: Prevalence by Demo); recompute from counts so slicing by sex/age stays correct
 Prevalence Members = SUM('Prevalence by Demo'[members])
 Members With Condition = SUM('Prevalence by Demo'[members_with_condition])
 Prevalence % = DIVIDE([Members With Condition], [Prevalence Members]) * 100
