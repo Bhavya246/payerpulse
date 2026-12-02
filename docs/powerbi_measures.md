@@ -72,3 +72,4 @@ Pass Rate % = DIVIDE([Rules Passed], [Rules Run]) * 100
 - `Claims` over all years = 5,587,577 and `Medicare Paid` = 1,277,996,260.00.
 - Prevalence, 2008, Heart failure, no other filters: `Prevalence Members` = 111,676.
 - Data Quality Monitor: 32 rules, 0 FAIL/ERROR (run 3, 2026-12-02: 21 PASS, 8 WARN, 3 INFO).
+- Chronic Conditions page, 2008 selected: Prevalence % by condition runs from 43.43 (ischemic heart disease) to 4.64 (stroke / TIA), matching `rpt.v_prevalence_by_demo`. The age-band chart pools all 11 conditions (condition-member rows / member-condition rows), so it reads as an average condition prevalence per age band (<65 21.11, 65-74 17.97, 75-84 22.79, 85+ 25.74), not the share of people with any condition.
