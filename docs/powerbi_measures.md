@@ -1,6 +1,6 @@
 # Power BI measures and model
 
-Import mode. Sources are the `rpt` views plus `audit.v_'DQ Latest'` and `audit.dq_run`. The imported tables are named
+Import mode. Sources are the `rpt` views plus `audit.v_dq_latest` and `audit.dq_run`. The imported tables are named
 `KPI Summary`, `Claims Monthly`, `Readmission by DRG`, `Readmission by Quarter`, `Prevalence by Demo`, `DQ Latest`
 and `DQ Run`; the DAX below uses these names. All 27 measures live in the `Year` table (so a measure never collides
 with a column such as `claims` or `members`) and were added through DAX query view, then saved in the .pbix.
