@@ -1,0 +1,33 @@
+name: checks
+on: [push, pull_request]
+env:
+  SA_PASSWORD: "Ci_Throwaway_Passw0rd!"   # throwaway container only; nothing real is stored
+jobs:
+  sql-syntax:
+    runs-on: ubuntu-latest
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Ci_Throwaway_Passw0rd!"
+        ports: ["1433:1433"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install sqlcmd
+        run: |
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+          sudo add-apt-repository "$(curl -sSL https://packages.microsoft.com/config/ubuntu/22.04/prod.list)"
+          sudo apt-get update && sudo ACCEPT_EULA=Y apt-get install -y mssql-tools18
+          echo "/opt/mssql-tools18/bin" >> "$GITHUB_PATH"
+      - name: Wait for SQL Server
+        run: for i in $(seq 1 30); do sqlcmd -S localhost -U sa -P "${{ env.SA_PASSWORD }}" -C -Q "SELECT 1" && break; sleep 3; done
+      - name: Parse every script (SET PARSEONLY, no data needed)
+        run: tests/parse_check.sh -S localhost -U sa -P "${{ env.SA_PASSWORD }}" -C
+  python-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m py_compile python/*.py
