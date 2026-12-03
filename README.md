@@ -10,5 +10,5 @@ The data is synthetic: results demonstrate method, not real Medicare experience.
 - [x] Data quality framework: 32 automated rules, run history, monitoring view
 - [x] KPI catalog: exposure rules, PMPM, admissions per 1,000, length of stay, chronic prevalence, high-cost members, 30-day readmission rate; each validated against the CMS manual
 - [x] Reporting layer (rpt schema) for Power BI
-- [ ] Power BI dashboards and paginated reports
+- [x] Power BI dashboards and paginated reports
 - [ ] Performance tuning (indexing, columnstore) with before/after timings
