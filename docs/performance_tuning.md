@@ -21,3 +21,7 @@ Method: `sql/24_perf_benchmark.sql` runs each target 3 times (warm cache) with `
 - `dw.v_kpi_utilization` got slower (344 to 691 ms). I did not find out why; the likely cause is the optimizer now choosing the columnstore for a query it ran faster before. It is small in absolute terms and not used on its own by Power BI, so I left it.
 - Timings are warm-cache, best of 3, on one machine; treat them as relative, not absolute.
 - The scorecard view still takes about 4.7 s because it combines four KPI views that each re-read the exposure view. Materializing exposure into a table would be the next step.
+
+## Update after enabling row-level security
+
+The table above was measured before `sql/27_row_level_security.sql`. With that policy on, the exposure-based views are slower again (for example `rpt.v_kpi_summary` about 8.8 s); see `docs/security_and_reconciliation.md`. The index and rewrite gains still apply, but the "after" column is the no-RLS figure.
