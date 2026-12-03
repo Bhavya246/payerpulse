@@ -14,7 +14,7 @@ The data is synthetic: results demonstrate method, not real Medicare experience.
 - [x] Performance tuning (columnstore indexes, PMPM rewrite) with before/after timings
 - [x] Reconciliation table (13 checks) and state-level row-level security
 - [x] Data dictionary, runbook, two mock BRDs, insight memo
-- [x] CI: SQL syntax check of every script and Python compile (workflow written; not yet seen running on GitHub)
+- [x] CI: SQL syntax check of every script and Python compile (passing on GitHub)
 - [ ] Demo video
 
 ## Architecture
