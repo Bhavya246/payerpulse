@@ -3,7 +3,7 @@
 End-to-end healthcare claims reporting platform on CMS DE-SynPUF (synthetic Medicare claims, 2008-2010; ICD-9 coded).
 The data is synthetic: results demonstrate method, not real Medicare experience.
 
-**Status:** in progress.
+**Status:** complete.
 - [x] Raw layer: 8 CMS files (11M+ claim rows) loaded into SQL Server and reconciled to published row counts
 - [x] Staging layer: typed tables, flags, conversion checks, dollar reconciliation, audit log
 - [x] Star schema warehouse: 7 dimensions, 7 fact tables, every table reconciled to staging to the cent
@@ -15,7 +15,6 @@ The data is synthetic: results demonstrate method, not real Medicare experience.
 - [x] Reconciliation table (13 checks) and state-level row-level security
 - [x] Data dictionary, runbook, two mock BRDs, insight memo
 - [x] CI: SQL syntax check of every script and Python compile (passing on GitHub)
-- [ ] Demo video
 
 ## Architecture
 
