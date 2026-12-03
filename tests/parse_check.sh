@@ -5,6 +5,12 @@
 fail=0
 for f in sql/*.sql; do
   out=$( { echo "SET PARSEONLY ON;"; echo "GO"; cat "$f"; } | sqlcmd "$@" -b -h -1 2>&1 )
-  if [ $? -ne 0 ]; then echo "FAIL $f"; echo "$out" | head -5; fail=1; else echo "ok   $f"; fi
+  rc=$?
+  if [ $rc -ne 0 ]; then
+    echo "FAIL $f (exit $rc)"; echo "$out" | head -5; fail=1
+    # visible as a public annotation in GitHub Actions
+    [ -n "$GITHUB_ACTIONS" ] && echo "::error file=$f::exit $rc: $(echo "$out" | head -3 | tr '
+' ' ')"
+  else echo "ok   $f"; fi
 done
 exit $fail
