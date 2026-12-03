@@ -39,22 +39,29 @@ WITH mm AS (
     FROM dw.v_member_exposure
     GROUP BY coverage_year
 ), med AS (
-    SELECT c.claim_type, c.thru_date_key / 10000 AS coverage_year,
-           COUNT_BIG(*) AS claims, SUM(c.medicare_paid_amt) AS paid_amt
-    FROM dw.fact_claim c
+    -- aggregate the claims to member-year-type first (columnstore-friendly), then join the small result to exposure
+    SELECT c.claim_type, c.coverage_year, SUM(c.claims) AS claims, SUM(c.paid_amt) AS paid_amt
+    FROM (SELECT claim_type, beneficiary_key, thru_date_key / 10000 AS coverage_year,
+                 COUNT_BIG(*) AS claims, SUM(medicare_paid_amt) AS paid_amt
+          FROM dw.fact_claim
+          WHERE thru_date_key IS NOT NULL
+          GROUP BY claim_type, beneficiary_key, thru_date_key / 10000) c
     JOIN dw.v_member_exposure e
-      ON e.beneficiary_key = c.beneficiary_key AND e.coverage_year = c.thru_date_key / 10000
-    WHERE c.thru_date_key IS NOT NULL
-      AND ((c.claim_type = 'INPATIENT' AND e.ip_member_months > 0)
-        OR (c.claim_type <> 'INPATIENT' AND e.opcar_member_months > 0))
-    GROUP BY c.claim_type, c.thru_date_key / 10000
+      ON e.beneficiary_key = c.beneficiary_key AND e.coverage_year = c.coverage_year
+    WHERE (c.claim_type = 'INPATIENT' AND e.ip_member_months > 0)
+       OR (c.claim_type <> 'INPATIENT' AND e.opcar_member_months > 0)
+    GROUP BY c.claim_type, c.coverage_year
 ), rx AS (
-    SELECT r.service_date_key / 10000 AS coverage_year, COUNT_BIG(*) AS events, SUM(r.total_rx_cost_amt) AS paid_amt
-    FROM dw.fact_rx_event r
+    SELECT r.coverage_year, SUM(r.events) AS events, SUM(r.paid_amt) AS paid_amt
+    FROM (SELECT beneficiary_key, service_date_key / 10000 AS coverage_year,
+                 COUNT_BIG(*) AS events, SUM(total_rx_cost_amt) AS paid_amt
+          FROM dw.fact_rx_event
+          WHERE service_date_key IS NOT NULL
+          GROUP BY beneficiary_key, service_date_key / 10000) r
     JOIN dw.v_member_exposure e
-      ON e.beneficiary_key = r.beneficiary_key AND e.coverage_year = r.service_date_key / 10000
-    WHERE r.service_date_key IS NOT NULL AND e.rx_member_months > 0
-    GROUP BY r.service_date_key / 10000
+      ON e.beneficiary_key = r.beneficiary_key AND e.coverage_year = r.coverage_year
+    WHERE e.rx_member_months > 0
+    GROUP BY r.coverage_year
 ), cat AS (
     SELECT m.coverage_year, CAST(m.claim_type AS VARCHAR(40)) AS service_category,
            m.claims AS claims_or_events, CAST(m.paid_amt AS DECIMAL(18,2)) AS paid_amt,
