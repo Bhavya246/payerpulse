@@ -22,6 +22,8 @@ jobs:
           echo "/opt/mssql-tools18/bin" >> "$GITHUB_PATH"
       - name: Wait for SQL Server
         run: for i in $(seq 1 30); do sqlcmd -S localhost -U sa -P "${{ env.SA_PASSWORD }}" -C -Q "SELECT 1" && break; sleep 3; done
+      - name: Create an empty PayerPulse database (the scripts start with USE PayerPulse)
+        run: sqlcmd -S localhost -U sa -P "${{ env.SA_PASSWORD }}" -C -Q "CREATE DATABASE PayerPulse"
       - name: Parse every script (SET PARSEONLY, no data needed)
         run: bash tests/parse_check.sh -S localhost -U sa -P "${{ env.SA_PASSWORD }}" -C
   python-compile:
